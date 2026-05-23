@@ -15,3 +15,4 @@ Product-specific work belongs in `products/<product-id>/tasks/`.
 ## Rule
 
 A task should not enter `ready/` unless it has clear objective, scope, non-goals, acceptance criteria, related docs, and verification steps.
+Root tasks also need approved related planning or design docs, unless the task links to a documented exception approved by the human developer.

@@ -3,6 +3,16 @@
 ## Status
 Draft / Review / Approved / Deprecated
 
+## Decision Owner
+
+## Human Approval
+- [ ] Approved for solution design
+
+## Approved Date
+
+## Quality Checklist
+Use `.ai/evals/prd-quality-checklist.md` before requesting approval.
+
 ## Problem
 
 ## Goal
@@ -23,6 +33,9 @@ Draft / Review / Approved / Deprecated
 
 ## Edge Cases
 
-## Open Questions
+## Blocking Open Questions
+- None.
+
+## Non-blocking Open Questions
 
 ## Related Docs

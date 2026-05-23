@@ -6,10 +6,11 @@
 3. For product work, identify the target workspace under `products/<product-id>/`.
 4. Read the assigned task file.
 5. Read related PRD and design docs.
-6. Inspect existing code before editing.
-7. Propose a short implementation plan.
-8. Make the smallest useful change.
-9. Add or update tests.
-10. Run relevant checks if available.
-11. Update docs if behavior changed.
-12. Summarize changed files, verification, risks, and follow-up tasks.
+6. Stop and ask the human if readiness gates are incomplete or approvals are missing.
+7. Inspect existing code before editing.
+8. Propose a short implementation plan.
+9. Make the smallest useful change.
+10. Add or update tests.
+11. Run relevant checks if available.
+12. Update docs if behavior changed.
+13. Summarize changed files, verification, risks, and follow-up tasks.

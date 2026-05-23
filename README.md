@@ -7,7 +7,7 @@ This repository is a workspace for building multiple products, services, and app
 The repo is the single source of truth for the development lifecycle. Root-level files describe portfolio, platform, and shared engineering concerns. Product-specific decisions live inside `products/<product-id>/`.
 
 ## Workflow
-Idea -> Research -> PRD -> Design -> Tasks -> Code -> Test -> Release -> Learn.
+Initial Idea -> Problem Framing -> Research -> PRD -> Solution Design -> Task Breakdown -> Implementation -> Review -> Test -> Release -> Feedback.
 
 ## Key Directories
 - `.ai/` - AI instructions, skills, workflows, prompts, evaluations, and project memory.
@@ -35,13 +35,13 @@ products/<product-id>/
 
 Within a product workspace, follow the same lifecycle:
 
-Idea -> Research -> PRD -> Design -> Tasks -> Code -> Test -> Release -> Learn.
+Initial Idea -> Problem Framing -> Research -> PRD -> Solution Design -> Task Breakdown -> Implementation -> Review -> Test -> Release -> Feedback.
 
 ## Getting Started
 1. Copy `products/_template/` to `products/<product-id>/`.
-2. Fill in `products/<product-id>/README.md`.
+2. Fill in `products/<product-id>/README.md` and `products/<product-id>/docs/02-product/product-charter.md`.
 3. Capture raw ideas in the product inbox.
-4. Create PRD, design, task, test, and release documents inside that product workspace.
+4. Create problem framing, PRD, design, task, test, and release documents inside that product workspace.
 5. Use root-level `docs/05-engineering/` for shared standards.
 
 ## Development Commands

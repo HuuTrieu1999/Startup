@@ -9,4 +9,6 @@
 - [ ] Non-functional requirements are included when relevant
 - [ ] Acceptance criteria are observable
 - [ ] Success metrics are defined
-- [ ] Edge cases and open questions are documented
+- [ ] Blocking open questions are separated from non-blocking open questions
+- [ ] Edge cases are documented
+- [ ] Human approval fields are present before status changes to Approved

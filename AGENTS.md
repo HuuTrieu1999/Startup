@@ -35,11 +35,15 @@ Initial Idea -> Problem Framing -> Research -> PRD -> Solution Design -> Task Br
 - Always read `AGENTS.md` before making changes.
 - Identify the target product before changing product-specific files.
 - Read related PRD, design, and task files inside the target product workspace before coding.
+- Stop and ask the human before implementation when the target product is unclear.
+- Stop and ask the human before implementation when a required PRD, design, or readiness gate is not approved.
 - Do not treat `docs/00-inbox/` as confirmed requirements.
 - Do not treat `products/<product-id>/docs/00-inbox/` as confirmed requirements.
 - PRDs are the source of truth for product behavior.
 - Design docs are the source of truth for implementation direction.
 - Task files are the source of truth for current execution.
+- `.ai/memory/` is supporting context, not a source of confirmed requirements.
+- When documents conflict, use this precedence: active task file -> approved design doc -> approved PRD -> product charter -> product docs -> root docs -> `.ai/memory/` -> inbox notes.
 - Do not change unrelated modules.
 - Prefer small, reviewable changes.
 - Add or update tests for behavior changes.

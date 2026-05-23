@@ -2,6 +2,19 @@
 
 ## Related PRD
 
+## Status
+Draft / Review / Approved / Deprecated
+
+## Decision Owner
+
+## Human Approval
+- [ ] Approved for task breakdown
+
+## Approved Date
+
+## Quality Checklist
+Use `.ai/evals/design-quality-checklist.md` before requesting approval.
+
 ## Overview
 
 ## Requirements Summary
@@ -28,4 +41,7 @@
 
 ## Rollout Plan
 
-## Open Questions
+## Blocking Open Questions
+- None.
+
+## Non-blocking Open Questions
