@@ -1,0 +1,75 @@
+flowchart LR
+    start(("Start"))
+    done(("Feedback loop"))
+
+    subgraph human["Human developer: judgment, priority, approval"]
+        H1["Initial idea<br/>Goal, user, pain point, constraints"]
+        H2["Problem framing approval<br/>Confirm real problem, scope, non-goals"]
+        H3["Research direction<br/>Questions, confidence level, source quality"]
+        H4["PRD approval<br/>Behavior, audience, outcomes, acceptance criteria"]
+        H5["Solution trade-off decision<br/>Architecture direction, risk tolerance"]
+        H6["Task priority<br/>Release slice, sequencing, scope control"]
+        H7["Implementation decisions<br/>Resolve ambiguity, approve product behavior"]
+        H8["Review judgment<br/>Accept, request changes, or cut scope"]
+        H9["Test sign-off<br/>Critical flows, regression risk, quality bar"]
+        H10["Release decision<br/>Ship timing, rollback threshold, communication"]
+        H11["Feedback judgment<br/>What to keep, change, pause, or discard"]
+    end
+
+    subgraph ai["AI agent: acceleration, drafting, execution support"]
+        A1["Idea capture<br/>Clarify raw notes, extract assumptions, identify unknowns"]
+        A2["Problem framing draft<br/>Problem statement, users, success criteria, non-goals"]
+        A3["Research synthesis<br/>Collect sources, compare options, summarize trade-offs"]
+        A4["PRD draft<br/>Requirements, user stories, edge cases, acceptance criteria"]
+        A5["Solution design draft<br/>Architecture, data flow, APIs, risks, ADR candidates"]
+        A6["Task breakdown<br/>Backlog items, dependencies, milestones, vertical slices"]
+        A7["Implementation<br/>Code, docs updates, tests, focused refactors"]
+        A8["Review assistance<br/>Diff review, bug risks, missing tests, spec alignment"]
+        A9["Test execution<br/>Write tests, run checks, inspect failures, report evidence"]
+        A10["Release support<br/>Checklist, release notes, deployment verification, rollback notes"]
+        A11["Feedback synthesis<br/>Cluster feedback, update backlog, propose next iteration"]
+    end
+
+    subgraph repo["Repository artifacts"]
+        R1["docs/00-inbox/"]
+        R2["products/&lt;product-id&gt;/docs/02-product/problem-framing.md"]
+        R3["docs/01-research/<br/>products/&lt;product-id&gt;/docs/01-research/"]
+        R4["products/&lt;product-id&gt;/docs/02-product/prd/"]
+        R5["products/&lt;product-id&gt;/docs/03-design/"]
+        R6["products/&lt;product-id&gt;/tasks/"]
+        R7["products/&lt;product-id&gt;/apps/<br/>services/<br/>packages/"]
+        R8["products/&lt;product-id&gt;/tests/<br/>tests/"]
+        R9["products/&lt;product-id&gt;/docs/07-release/"]
+        R10["products/&lt;product-id&gt;/docs/00-inbox/<br/>docs/00-inbox/"]
+    end
+
+    start --> H1
+    H1 --> A1 --> R1 --> H2
+    H2 --> A2 --> R2 --> H3
+    H3 --> A3 --> R3 --> H4
+    H4 --> A4 --> R4 --> H5
+    H5 --> A5 --> R5 --> H6
+    H6 --> A6 --> R6 --> H7
+    H7 --> A7 --> R7 --> H8
+    H8 --> A8 --> H9
+    H9 --> A9 --> R8 --> H10
+    H10 --> A10 --> R9 --> H11
+    H11 --> A11 --> R10 --> done
+    done --> H1
+
+    H2 -. "approve or revise" .-> A2
+    H4 -. "approve or revise" .-> A4
+    H5 -. "choose option" .-> A5
+    H8 -. "changes requested" .-> A7
+    H9 -. "failures found" .-> A7
+    H10 -. "not ready" .-> A7
+
+    classDef human fill:#fff6d8,stroke:#8a6d1d,color:#2f2500
+    classDef ai fill:#e8f4ff,stroke:#246a9b,color:#08283d
+    classDef repo fill:#edf7ed,stroke:#3f7d3f,color:#123012
+    classDef terminal fill:#f4f4f5,stroke:#52525b,color:#18181b
+
+    class H1,H2,H3,H4,H5,H6,H7,H8,H9,H10,H11 human
+    class A1,A2,A3,A4,A5,A6,A7,A8,A9,A10,A11 ai
+    class R1,R2,R3,R4,R5,R6,R7,R8,R9,R10 repo
+    class start,done terminal
