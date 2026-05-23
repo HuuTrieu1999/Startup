@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-Native Solo Dev Workspace</title>
+  <meta name="description" content="An AI-native product development workspace for solo devs and startup starters building software with AI.">
+  <style>
+    :root {
+      --ink: #141414;
+      --muted: #5a5f66;
+      --line: #d8dde3;
+      --paper: #fbfaf7;
+      --panel: #ffffff;
+      --blue: #1f6feb;
+      --green: #168a53;
+      --amber: #b7791f;
+      --red: #c2413d;
+      --soft-blue: #eaf2ff;
+      --soft-green: #e9f7ef;
+      --soft-amber: #fff5dc;
+      --soft-red: #fff0ef;
+      --shadow: 0 18px 50px rgba(20, 20, 20, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .nav {
+      position: fixed;
+      z-index: 20;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px clamp(20px, 5vw, 64px);
+      background: rgba(251, 250, 247, 0.86);
+      border-bottom: 1px solid rgba(216, 221, 227, 0.72);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      font-weight: 760;
+      letter-spacing: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid var(--ink);
+      border-radius: 8px;
+      background: var(--ink);
+      color: white;
+      font-weight: 680;
+      font-size: 14px;
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: grid;
+      align-items: end;
+      padding: 124px clamp(20px, 5vw, 64px) 64px;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(251, 250, 247, 0.08), rgba(251, 250, 247, 0.96)),
+        #f3f5f2;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(251, 250, 247, 0.95), rgba(251, 250, 247, 0.72) 44%, rgba(251, 250, 247, 0.18));
+    }
+
+    .workflow-wall {
+      position: absolute;
+      inset: 82px 0 0;
+      z-index: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(210px, 1fr));
+      gap: 14px;
+      padding: 28px clamp(16px, 4vw, 48px);
+      opacity: 0.78;
+      transform: rotate(-1.4deg) scale(1.03);
+      transform-origin: center;
+    }
+
+    .workflow-card {
+      min-height: 138px;
+      padding: 16px;
+      border: 1px solid rgba(20, 20, 20, 0.1);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 10px 30px rgba(20, 20, 20, 0.08);
+    }
+
+    .workflow-card strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .workflow-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .workflow-card.blue {
+      background: rgba(234, 242, 255, 0.9);
+    }
+
+    .workflow-card.green {
+      background: rgba(233, 247, 239, 0.9);
+    }
+
+    .workflow-card.amber {
+      background: rgba(255, 245, 220, 0.9);
+    }
+
+    .workflow-card.red {
+      background: rgba(255, 240, 239, 0.9);
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 880px;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--green);
+      font-weight: 760;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 920px;
+      font-size: clamp(48px, 7vw, 92px);
+      line-height: 0.96;
+      letter-spacing: 0;
+    }
+
+    .hero-copy p {
+      max-width: 720px;
+      margin: 24px 0 0;
+      color: #32363b;
+      font-size: clamp(18px, 2vw, 23px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    main {
+      background: var(--paper);
+    }
+
+    section {
+      padding: 80px clamp(20px, 5vw, 64px);
+      border-top: 1px solid rgba(216, 221, 227, 0.72);
+    }
+
+    .section-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .section-kicker {
+      margin: 0 0 10px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 760;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    h2 {
+      margin: 0;
+      max-width: 780px;
+      font-size: clamp(34px, 4vw, 54px);
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 780px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 19px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 34px;
+    }
+
+    .card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .card p {
+      margin: 0;
+    }
+
+    .card ul {
+      margin: 0;
+      padding-left: 19px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 42px;
+      align-items: start;
+    }
+
+    .comparison {
+      display: grid;
+      gap: 14px;
+    }
+
+    .compare-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 18px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+
+    .compare-label {
+      font-weight: 760;
+    }
+
+    .compare-row.before .compare-label {
+      color: var(--red);
+    }
+
+    .compare-row.after .compare-label {
+      color: var(--green);
+    }
+
+    .steps {
+      counter-reset: step;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .step {
+      position: relative;
+      min-height: 112px;
+      padding: 20px 20px 20px 64px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: white;
+      font-size: 13px;
+      font-weight: 760;
+    }
+
+    .step h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .quote-band {
+      background: #141414;
+      color: white;
+    }
+
+    .quote-band .section-inner {
+      max-width: 960px;
+    }
+
+    blockquote {
+      margin: 0;
+      font-size: clamp(30px, 4vw, 54px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .quote-band p {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .cta {
+      text-align: center;
+    }
+
+    .cta h2,
+    .cta .lead {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    footer {
+      padding: 30px clamp(20px, 5vw, 64px);
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .nav {
+        position: static;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        min-height: 820px;
+        padding-top: 76px;
+        padding-bottom: 44px;
+      }
+
+      .workflow-wall {
+        grid-template-columns: repeat(2, minmax(160px, 1fr));
+        inset-top: 56px;
+        opacity: 0.34;
+      }
+
+      .workflow-card strong,
+      .workflow-card span {
+        color: transparent;
+      }
+
+      h1 {
+        font-size: 42px;
+        line-height: 1.02;
+      }
+
+      .hero-copy p {
+        font-size: 18px;
+      }
+
+      .hero-actions .button {
+        min-width: 0;
+        flex: 1 1 150px;
+      }
+
+      .grid,
+      .split,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .compare-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top">AI-Native Workspace</a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#problem">Problem</a>
+      <a href="#solution">Solution</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#fit">Fit</a>
+    </nav>
+    <a class="button" href="#cta">Get the workspace</a>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="workflow-wall" aria-hidden="true">
+      <div class="workflow-card blue"><strong>Initial Idea</strong><span>Raw thinking stays separate from confirmed requirements.</span></div>
+      <div class="workflow-card amber"><strong>Problem Framing</strong><span>Human confirms the real pain, user, scope, and non-goals.</span></div>
+      <div class="workflow-card green"><strong>PRD Approval</strong><span>AI can draft. Human owns product behavior.</span></div>
+      <div class="workflow-card blue"><strong>Solution Design</strong><span>Architecture, data flow, APIs, risks, and trade-offs.</span></div>
+      <div class="workflow-card green"><strong>Task Gate</strong><span>Only ready, bounded, verifiable tasks move to AI execution.</span></div>
+      <div class="workflow-card amber"><strong>Implementation</strong><span>AI works from source-of-truth docs, not loose chat context.</span></div>
+      <div class="workflow-card red"><strong>Review</strong><span>Diffs are checked against task, PRD, design, and tests.</span></div>
+      <div class="workflow-card green"><strong>Release</strong><span>Shipping includes verification, rollback notes, and feedback.</span></div>
+    </div>
+
+    <div class="hero-copy">
+      <p class="eyebrow">For solo devs and startup starters building with AI</p>
+      <h1>Stop letting AI code faster than your product process can handle.</h1>
+      <p>An AI-native product development workspace that helps you go from idea to production without losing context, scope, or quality.</p>
+      <div class="hero-actions">
+        <a class="button" href="#cta">Get the workspace</a>
+        <a class="button secondary" href="#workflow">See how it works</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="problem">
+      <div class="section-inner split">
+        <div>
+          <p class="section-kicker">The new bottleneck</p>
+          <h2>AI made coding faster. It did not make product judgment easier.</h2>
+          <p class="lead">When AI accelerates implementation, the hard part shifts to context control: deciding what is real, what is approved, what is ready, and what is safe to ship.</p>
+        </div>
+        <div class="comparison">
+          <div class="compare-row before">
+            <div class="compare-label">Before</div>
+            <div>Ideas, requirements, bugs, and decisions live across chat threads, notes, tickets, and code comments.</div>
+          </div>
+          <div class="compare-row before">
+            <div class="compare-label">Before</div>
+            <div>AI treats rough notes as requirements and starts implementing from assumptions.</div>
+          </div>
+          <div class="compare-row after">
+            <div class="compare-label">After</div>
+            <div>Each product has a durable workspace with PRDs, designs, tasks, tests, releases, and feedback.</div>
+          </div>
+          <div class="compare-row after">
+            <div class="compare-label">After</div>
+            <div>AI works from approved source-of-truth docs and clear readiness gates.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="solution">
+      <div class="section-inner">
+        <p class="section-kicker">The solution</p>
+        <h2>A control layer for AI-assisted software development.</h2>
+        <p class="lead">This is not a boilerplate app or a folder dump. It is a repo-level operating model for keeping human decision-making in control while delegating execution work to AI.</p>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Context control</h3>
+            <p>Separate portfolio, product, platform, and AI memory so agents know which context applies.</p>
+          </article>
+          <article class="card">
+            <h3>Decision control</h3>
+            <p>Use product charter, PRD, solution design, and task gates before implementation starts.</p>
+          </article>
+          <article class="card">
+            <h3>Delivery control</h3>
+            <p>Trace work from idea to task, code, test, review, release, and feedback.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <div class="section-inner">
+        <p class="section-kicker">Workflow</p>
+        <h2>From idea to production, with context intact.</h2>
+        <div class="steps">
+          <div class="step"><h3>Capture raw ideas</h3><p>Keep rough thinking in inbox files without treating it as confirmed requirements.</p></div>
+          <div class="step"><h3>Frame the problem</h3><p>Human confirms user, pain point, scope, non-goals, and success metric.</p></div>
+          <div class="step"><h3>Approve PRD and design</h3><p>AI drafts the docs. Human approves behavior and trade-offs.</p></div>
+          <div class="step"><h3>Prepare tasks</h3><p>Only bounded tasks with acceptance criteria and verification move to ready.</p></div>
+          <div class="step"><h3>Delegate implementation</h3><p>AI reads the related task, PRD, and design before changing code.</p></div>
+          <div class="step"><h3>Review, test, release</h3><p>Changes must pass checks and carry risks, docs, release notes, and feedback forward.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-inner">
+        <p class="section-kicker">What is included</p>
+        <h2>The minimum operating system for a small team building with AI.</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Repo structure</h3>
+            <ul>
+              <li>Multi-product workspaces</li>
+              <li>Platform and shared engineering areas</li>
+              <li>Cross-product tests and release artifacts</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Product docs</h3>
+            <ul>
+              <li>Product charter</li>
+              <li>Problem framing and PRD templates</li>
+              <li>Solution design, QA, and release templates</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>AI system</h3>
+            <ul>
+              <li>Agent instructions</li>
+              <li>Workflows, prompts, evals, and memory rules</li>
+              <li>Source-of-truth precedence</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Training</h3>
+            <ul>
+              <li>Customer onboarding guide</li>
+              <li>AI delegation prompts</li>
+              <li>First product walkthrough and checklists</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-band">
+      <div class="section-inner">
+        <blockquote>This is not a template for storing files. It is a control system for building software with AI.</blockquote>
+        <p class="lead">The goal is simple: human owns judgment, AI handles leverage, and the repo keeps the memory.</p>
+      </div>
+    </section>
+
+    <section id="fit">
+      <div class="section-inner">
+        <p class="section-kicker">Best fit</p>
+        <h2>Built for builders who are moving faster than their process.</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Solo devs</h3>
+            <p>Build like a small product team without adding Jira, Notion sprawl, or heavyweight process.</p>
+          </article>
+          <article class="card">
+            <h3>Technical founders</h3>
+            <p>Move from prototype to production while protecting product decisions and engineering boundaries.</p>
+          </article>
+          <article class="card">
+            <h3>AI-first startups</h3>
+            <p>Give agents a shared operating model before multiple products and contributors create context drift.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="cta">
+      <div class="section-inner">
+        <p class="section-kicker">Build with AI without losing the plot</p>
+        <h2>Start with a repo that tells AI what matters before it writes code.</h2>
+        <p class="lead">Use the workspace when you want speed from AI, but still need product judgment, technical boundaries, tests, release discipline, and durable context.</p>
+        <div class="hero-actions" style="justify-content: center;">
+          <a class="button" href="mailto:hello@example.com?subject=AI-Native%20Workspace">Request access</a>
+          <a class="button secondary" href="./positioning.md">Read positioning</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    AI-Native Solo Dev Workspace. Sales page draft for private use.
+  </footer>
+</body>
+</html>
