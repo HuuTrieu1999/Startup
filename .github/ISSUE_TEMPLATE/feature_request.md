@@ -2,6 +2,9 @@
 
 ## Summary
 
+## Target Scope
+Product / Platform / Portfolio:
+
 ## Problem
 
 ## Target User

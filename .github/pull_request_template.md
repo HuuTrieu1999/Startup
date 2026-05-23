@@ -1,5 +1,9 @@
 ## Summary
 
+## Scope
+- Product / Platform / Portfolio:
+- Target path:
+
 ## Related Task
 
 ## Changes

@@ -2,6 +2,9 @@
 
 ## Summary
 
+## Affected Scope
+Product / Platform / Portfolio:
+
 ## Environment
 
 ## Steps to Reproduce

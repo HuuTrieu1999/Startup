@@ -4,17 +4,17 @@
 Backlog
 
 ## Related Docs
-- `docs/00-inbox/ideas.md`
-- `docs/02-product/problem-framing.md`
-- `docs/02-product/prd/prd-template.md`
+- `<product-root>/docs/00-inbox/ideas.md`
+- `<product-root>/docs/02-product/problem-framing.md`
+- `<product-root>/docs/02-product/prd/prd-template.md`
 
 ## Objective
 Convert the first raw product idea into a problem framing document and a draft PRD.
 
 ## Scope
-- Capture or refine the raw idea in `docs/00-inbox/ideas.md`.
-- Fill out `docs/02-product/problem-framing.md`.
-- Create a draft PRD under `docs/02-product/prd/`.
+- Capture or refine the raw idea in `<product-root>/docs/00-inbox/ideas.md`.
+- Fill out `<product-root>/docs/02-product/problem-framing.md`.
+- Create a draft PRD under `<product-root>/docs/02-product/prd/`.
 - List open questions instead of inventing unknown requirements.
 
 ## Non-goals
@@ -32,9 +32,9 @@ Convert the first raw product idea into a problem framing document and a draft P
 This is a product definition task, not an engineering implementation task.
 
 ## Files Likely Involved
-- `docs/00-inbox/ideas.md`
-- `docs/02-product/problem-framing.md`
-- `docs/02-product/prd/initial-product-prd.md`
+- `<product-root>/docs/00-inbox/ideas.md`
+- `<product-root>/docs/02-product/problem-framing.md`
+- `<product-root>/docs/02-product/prd/initial-product-prd.md`
 
 ## AI Instructions
 - Read `AGENTS.md` first.
